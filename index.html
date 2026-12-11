@@ -2,97 +2,203 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>أدواتي</title>
+<title>LessonDex</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10233B">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF2F7;--card:#fff;--ink:#10233B;--mute:#5B6B7F;--acc:#0E7C86;--acc2:#3CC6B8;--line:#D5DEE8;--bad:#C8432B}
-@media(prefers-color-scheme:dark){:root{--bg:#0B1624;--card:#12253A;--ink:#E8F0F8;--mute:#93A5BA;--acc:#3CC6B8;--acc2:#0E7C86;--line:#25405C}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{background:var(--ink);color:#fff;padding:22px 18px 26px}
-header h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.5px}header p{margin:4px 0 0;color:#B8C7D8;font-size:15px}
+:root{--bg:#F5F5F5;--card:#fff;--ink:#0A0A0A;--mute:#5C5C5C;--acc:#0A0A0A;--hl:#CFE8FF;--line:#DCDCDC;--bad:#C8432B}
+@media(prefers-color-scheme:dark){:root{--bg:#0A0A0A;--card:#161616;--ink:#F5F5F5;--mute:#A3A3A3;--acc:#FFFFFF;--line:#2E2E2E}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}button,.tool{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}button:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7;padding-bottom:env(safe-area-inset-bottom)}
+header{border-bottom:1px solid #2E2E2E;background:#0A0A0A;color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 20px}
+header h1{margin:0;font-size:30px;font-weight:800}
+header h1 mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat left center/0% 100%;color:#fff;padding:0 10px;border-radius:4px;letter-spacing:.5px;animation:sweep .9s .25s forwards}
+header p{margin:4px 0 0;color:#BDBDBD;font-size:15px}
+.stats{display:flex;gap:8px;margin-top:14px}.stats div{flex:1;background:#1C1C1C;border-radius:8px;padding:8px 10px;font-size:13px;color:#BDBDBD}
+.stats b{display:block;font-size:20px;color:var(--hl)}
 main{max-width:680px;margin:0 auto;padding:16px}
 h2{font-size:15px;color:var(--mute);margin:22px 4px 8px;font-weight:500}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:right;font:inherit;color:inherit;cursor:pointer;min-height:84px}
-.tool b{display:block;font-size:16px}.tool span{font-size:13px;color:var(--mute)}
-.tool.ai{border-inline-start:4px solid var(--acc2)}
-.tool:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:right;font:inherit;color:inherit;cursor:pointer;min-height:88px}
+.tool b{display:block;font-size:16px}.tool span{font-size:13px;color:var(--mute);line-height:1.5;display:block}
+.tool.ai{border-inline-start:5px solid #7FBFF5}
+:is(button,input,textarea,select):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .back{background:none;border:0;color:var(--acc);font:inherit;font-weight:500;padding:8px 0;cursor:pointer}
 label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
-textarea{min-height:140px;resize:vertical}
-.btn{margin-top:14px;background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;width:100%}
+textarea{min-height:130px;resize:vertical}
+.btn{margin-top:12px;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;width:100%}
+@media(prefers-color-scheme:dark){.btn{color:#0A0A0A}}
 .btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .res{margin-top:14px;padding:14px;border-radius:8px;background:var(--bg);white-space:pre-wrap;border:1px dashed var(--line)}
 .big{font-size:34px;font-weight:800;color:var(--acc)}
-.err{color:var(--bad)}.row{display:flex;gap:8px}.row>*{flex:1}
+.card{font-size:20px;text-align:center;min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.card div{font-size:17px;font-weight:400;background:var(--hl);color:#0A0A0A;border-radius:6px;padding:8px}
+.err{color:var(--bad)}.row{display:flex;gap:8px}.row>*{flex:1}.mute{color:var(--mute);font-size:13px}
 .key{margin-top:26px;font-size:13px;color:var(--mute)}
 .timer{font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
-li{margin:4px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item button{background:none;border:0;color:var(--bad);font:inherit;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes sweep{to{background-size:100% 100%;color:#0A0A0A}}
+@keyframes pop{from{opacity:0;transform:rotateX(90deg)}}
+@keyframes pulse{50%{opacity:.4}}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.tool{animation:rise .5s backwards;animation-delay:calc(var(--i)*70ms);transition:transform .2s,border-color .2s}
+.tool:hover{transform:translateY(-3px);border-color:var(--ink)}
+.tool:active,.btn:active{transform:scale(.97)}
+.btn{transition:transform .15s,opacity .2s}.btn:hover{opacity:.85}
+.panel{animation:rise .35s backwards}.item{animation:rise .3s backwards}
+.res{animation:fade .4s backwards}.res.card{animation:rise .4s backwards}
+.card div{animation:pop .45s backwards;transform-origin:top}
+.timer.run{animation:pulse 1.4s ease-in-out infinite}
+.dots::after{content:'';animation:dots 1.2s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}header h1 mark{background-size:100% 100%;color:#0A0A0A}}
+
+header{position:relative;overflow:hidden}header>*{position:relative}
+header::before,header::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(50px);opacity:.35;animation:float 9s ease-in-out infinite}
+header::before{background:#7FBFF5;top:-90px;inset-inline-start:-60px}
+header::after{background:#CFE8FF;bottom:-110px;inset-inline-end:-40px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,20px) scale(1.15)}}
+@keyframes shim{to{background-position:-200% 0}}
+.tool{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.tool .ic{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;margin-bottom:6px;transition:transform .3s}
+.tool:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.tool.ai .ic{background:linear-gradient(135deg,#7FBFF5,#CFE8FF);color:#0A0A0A}
+.tg{font:700 11px/1 system-ui;letter-spacing:.6px;color:var(--mute);direction:ltr;text-align:start;display:block;margin:2px 0 4px}
+h2 .tg{display:inline-block;margin-inline-start:6px;padding:4px 8px;border-radius:99px;background:var(--hl);color:#0A0A0A}
+.tool::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(127,191,245,.25) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+.tool:hover::after{transform:translateX(100%);transition:transform .7s}
+.sk{height:12px;border-radius:6px;margin:8px 0;background:linear-gradient(90deg,var(--line),var(--hl),var(--line));background-size:200% 100%;animation:shim 1.2s linear infinite}.sk.s{width:60%}
+.copy{margin-top:8px}
 </style>
 </head>
 <body>
-<header><h1>أدواتي</h1><p>أدوات بالعربي للدراسة والشغل والفلوس. تشتغل أوفلاين وتتثبّت على موبايلك.</p></header>
+<header><h1><mark dir="ltr">LessonDex</mark></h1><p>ذاكر دروسك، وراجع اللي حفظته، واعرف غلطك فين.</p><div class="stats" id="st"></div></header>
 <main id="app"></main>
 <script>
-// ضع رابط الـ Worker بعد النشر
 const WORKER_URL = "https://tools-ai.YOUR-NAME.workers.dev";
-const MODEL = "meta-llama/llama-3.3-70b-instruct:free";
-const $ = (s, r = document) => r.querySelector(s);
-const num = id => parseFloat(($('#' + id).value || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) || 0;
-const fmt = n => n.toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+const GEMINI = "gemini-2.5-flash";
+const $ = s => document.querySelector(s);
+const toEn = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const num = id => parseFloat(toEn($('#' + id).value)) || 0;
+const val = id => $('#' + id).value.trim();
+const fmt = n => n.toLocaleString('ar-EG', { maximumFractionDigits: 1 });
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const dayKey = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
 
 async function ai(system, prompt) {
   const mine = store.get('userKey', '');
+  if (!mine && WORKER_URL.includes('YOUR-NAME')) return { err: 'السيرفر لسه متظبطش. حط رابط الـ Worker في index.html، أو حط مفتاحك الخاص أسفل الصفحة.' };
   try {
-    let r;
-    if (mine) r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + mine, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: MODEL, max_tokens: 1200, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] }) });
-    else r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system, prompt }) });
+    const r = mine
+      ? await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI + ':generateContent', { method: 'POST', headers: { 'x-goog-api-key': mine, 'Content-Type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 2500, thinkingConfig: { thinkingBudget: 0 } } }) })
+      : await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system, prompt }) });
     const d = await r.json();
-    if (r.status === 429) return { err: d.error === 'user_limit' ? 'وصلت للحد اليومي المجاني. حط مفتاحك الخاص في أسفل الصفحة وكمّل بدون حد، أو جرّب بكرة.' : 'الحصة المشتركة خلصت حاليًا. جرّب بعد شوية أو حط مفتاحك الخاص في أسفل الصفحة.' };
+    if (r.status === 429) return { err: d.error === 'user_limit' ? 'وصلت للحد اليومي المجاني. حط مفتاحك الخاص أسفل الصفحة وكمّل بدون حد، أو ارجع بكرة.' : 'الحصة المشتركة خلصت حاليًا. جرّب بعد شوية أو حط مفتاحك الخاص أسفل الصفحة.' };
     if (!r.ok) return { err: 'حصل خطأ في الاتصال. جرّب تاني.' };
-    return { text: d.text ?? d.choices?.[0]?.message?.content ?? '' };
-  } catch { return { err: 'مفيش اتصال بالإنترنت. أدوات الحساب بتشتغل أوفلاين، لكن أدوات الذكاء محتاجة نت.' }; }
+    return { text: d.text ?? d.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') ?? '' };
+  } catch { return { err: 'مفيش إنترنت دلوقتي. الأسئلة المحفوظة والخطة والمؤقت بيشتغلوا من غيره، لكن أدوات الذكاء محتاجة نت.' }; }
 }
-
-const aiTool = (id, title, desc, sys, fields, build) => ({ id, title, desc, ai: true, view: () => `${fields}<button class="btn" id="go">نفّذ</button><div id="out"></div>`, bind() {
-  $('#go').onclick = async () => { const o = $('#out'); o.innerHTML = '<div class="res">بنفكّر...</div>'; const r = await ai(sys, build()); o.innerHTML = r.err ? `<div class="res err">${r.err}</div>` : `<div class="res" id="txt"></div><button class="btn alt" id="cp">انسخ النتيجة</button>`; if (r.text) { $('#txt').textContent = r.text; $('#cp').onclick = () => { navigator.clipboard?.writeText(r.text); $('#cp').textContent = 'تم النسخ'; }; } }; } });
-
+async function run(sys, prompt, o) {
+  o.innerHTML = '<div class="res"><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div>';
+  const r = await ai(sys, prompt);
+  if (r.err) { o.innerHTML = `<div class="res err">${r.err}</div>`; return null }
+  o.innerHTML = '<div class="res"></div><button class="btn alt copy">نسخ النتيجة</button>'; o.firstChild.textContent = r.text; o.lastChild.onclick = e => { navigator.clipboard?.writeText(r.text); e.target.textContent = 'اتنسخت ✓' }; return r.text;
+}
+async function makeCards(sys, prompt, o) {
+  o.innerHTML = '<div class="res">بنجهّز الأسئلة، ثواني<span class="dots"></span></div>';
+  const r = await ai(sys + ' أعد JSON فقط بدون أي شرح: مصفوفة عناصرها {"q":"سؤال","a":"إجابة"}.', prompt);
+  if (r.err) { o.innerHTML = `<div class="res err">${r.err}</div>`; return }
+  let cs = []; try { cs = JSON.parse(r.text.match(/\[[\s\S]*\]/)[0]).filter(c => c.q && c.a) } catch {}
+  if (!cs.length) { o.innerHTML = '<div class="res err">معرفتش أطلّع أسئلة. جرّب نص أوضح أو أقصر.</div>'; return }
+  const D = store.get('cards', []); cs.forEach(c => D.push({ id: Math.random(), q: String(c.q), a: String(c.a), box: 0, due: 0 }));
+  store.set('cards', D); o.innerHTML = `<div class="res">اتضافت ${cs.length} سؤال. هتلاقيهم في «راجع اللي حفظته».</div>`; stats();
+}
 const ta = (id, l, p = '') => `<label for="${id}">${l}</label><textarea id="${id}" placeholder="${p}"></textarea>`;
-const inp = (id, l, v = '') => `<label for="${id}">${l}</label><input id="${id}" inputmode="decimal" value="${v}">`;
-const val = id => $('#' + id).value.trim();
-const AR = 'أجب بالعربية الفصحى المبسّطة وبدون مقدمات.';
+const inp = (id, l, v = '', t = 'text', m = '') => `<label for="${id}">${l}</label><input id="${id}" type="${t}" inputmode="${m}" value="${v}">`;
+const LANGS = (() => { const o = t => t.split(';').map(x => { const [e, n] = x.split('|'); return `<option value="${e}">${n === e ? e : e + ' · ' + n}</option>` }).join('');
+  return `<optgroup label="الأشهر">${o('English|English;Arabic|العربية;French|Français;German|Deutsch;Spanish|Español;Italian|Italiano;Portuguese|Português;Russian|Русский;Turkish|Türkçe;Chinese (Mandarin)|中文;Japanese|日本語;Korean|한국어;Hindi|हिन्दी')}</optgroup><optgroup label="كل لغات العالم">${o("Afrikaans|Afrikaans;Akan|Twi;Albanian|Shqip;Amharic|አማርኛ;Ancient Greek|Ἑλληνική;Aramaic|ܐܪܡܝܐ;Armenian|Հայերեն;Assamese|অসমীয়া;Aymara|Aymar aru;Azerbaijani|Azərbaycanca;Balochi|بلوچی;Bambara|Bamanankan;Bashkir|Башҡортса;Basque|Euskara;Belarusian|Беларуская;Bengali|বাংলা;Berber (Tamazight)|ⵜⴰⵎⴰⵣⵉⵖⵜ;Bhojpuri|भोजपुरी;Bosnian|Bosanski;Breton|Brezhoneg;Bulgarian|Български;Burmese|မြန်မာ;Cantonese|粵語;Catalan|Català;Cebuano|Cebuano;Chechen|Нохчийн;Chichewa|Chichewa;Chuvash|Чӑвашла;Coptic|Ⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ;Cornish|Kernewek;Corsican|Corsu;Croatian|Hrvatski;Czech|Čeština;Danish|Dansk;Dari|دری;Dhivehi|ދިވެހި;Dogri|डोगरी;Dutch|Nederlands;Egyptian Arabic|العامية المصرية;Esperanto|Esperanto;Estonian|Eesti;Ewe|Eʋegbe;Faroese|Føroyskt;Fijian|Vosa Vakaviti;Filipino|Filipino;Finnish|Suomi;Frisian|Frysk;Fula|Fulfulde;Galician|Galego;Georgian|ქართული;Greek|Ελληνικά;Greenlandic|Kalaallisut;Guarani|Avañe'ẽ;Gujarati|ગુજરાતી;Haitian Creole|Kreyòl ayisyen;Hakka|客家話;Hausa|Hausa;Hawaiian|ʻŌlelo Hawaiʻi;Hebrew|עברית;Hiligaynon|Ilonggo;Hmong|Hmoob;Hungarian|Magyar;Icelandic|Íslenska;Igbo|Igbo;Ilocano|Ilokano;Indonesian|Bahasa Indonesia;Irish|Gaeilge;Javanese|Basa Jawa;Kannada|ಕನ್ನಡ;Kashmiri|कॉशुर;Kazakh|Қазақша;Khmer|ខ្មែរ;Kikuyu|Gĩkũyũ;Kinyarwanda|Kinyarwanda;Kirundi|Ikirundi;Konkani|कोंकणी;Krio|Krio;Kurdish (Kurmanji)|Kurdî;Kurdish (Sorani)|کوردی;Kyrgyz|Кыргызча;Lao|ລາວ;Latin|Latina;Latvian|Latviešu;Lingala|Lingála;Lithuanian|Lietuvių;Luganda|Luganda;Luxembourgish|Lëtzebuergesch;Macedonian|Македонски;Maithili|मैथिली;Malagasy|Malagasy;Malay|Bahasa Melayu;Malayalam|മലയാളം;Maltese|Malti;Manx|Gaelg;Maori|Te Reo Māori;Marathi|मराठी;Meiteilon (Manipuri)|ꯃꯩꯇꯩꯂꯣꯟ;Min Nan (Hokkien)|閩南語;Mizo|Mizo ṭawng;Mongolian|Монгол;Ndebele|isiNdebele;Nepali|नेपाली;Northern Sotho|Sepedi;Norwegian|Norsk;Occitan|Occitan;Odia|ଓଡ଼ିଆ;Oromo|Afaan Oromoo;Pashto|پښتو;Persian|فارسی;Polish|Polski;Punjabi|ਪੰਜਾਬੀ;Quechua|Runasimi;Romani|Romani;Romanian|Română;Sango|Sängö;Samoan|Gagana Samoa;Sanskrit|संस्कृतम्;Santali|ᱥᱟᱱᱛᱟᱲᱤ;Sardinian|Sardu;Scots Gaelic|Gàidhlig;Serbian|Српски;Sesotho|Sesotho;Setswana|Setswana;Shona|chiShona;Sindhi|سنڌي;Sinhala|සිංහල;Slovak|Slovenčina;Slovenian|Slovenščina;Somali|Soomaali;Sundanese|Basa Sunda;Swahili|Kiswahili;Swati|SiSwati;Swedish|Svenska;Tahitian|Reo Tahiti;Tajik|Тоҷикӣ;Tamil|தமிழ்;Tatar|Татарча;Telugu|తెలుగు;Tetum|Tetun;Thai|ไทย;Tibetan|བོད་སྐད་;Tigrinya|ትግርኛ;Tok Pisin|Tok Pisin;Tongan|Lea faka-Tonga;Tsonga|Xitsonga;Tulu|ತುಳು;Turkmen|Türkmençe;Ukrainian|Українська;Urdu|اردو;Uyghur|ئۇيغۇرچە;Uzbek|Oʻzbekcha;Venda|Tshivenda;Vietnamese|Tiếng Việt;Waray|Winaray;Welsh|Cymraeg;Wolof|Wolof;Wu Chinese|吴语;Xhosa|isiXhosa;Yakut|Саха тыла;Yiddish|ייִדיש;Yoruba|Yorùbá;Zulu|isiZulu")}</optgroup>` })();
+const AR = 'أجب بالعربية المبسّطة، بأسلوب مدرّس بيشرح لطالب، بجمل قصيرة ومباشرة وبدون مقدمات.';
 
 const tools = [
-  aiTool('sum', 'ملخّص دروس', 'ملخص وأسئلة مراجعة', 'أنت مساعد دراسي. ' + AR, ta('t', 'الصق النص هنا'), () => 'لخّص النص التالي في نقاط واضحة، ثم اكتب 5 أسئلة مراجعة مع إجاباتها:\n' + val('t')),
-  aiTool('fix', 'مصحّح لغة', 'إملاء ونحو وصياغة', 'أنت مدقق لغوي عربي. ' + AR, ta('t', 'النص') + `<label for="m">النوع</label><select id="m"><option>تصحيح فقط</option><option>تصحيح وتحسين الصياغة</option></select>`, () => `${val('m')} للنص التالي، وأعد النص المصحح فقط ثم قائمة قصيرة بأهم التعديلات:\n${val('t')}`),
-  aiTool('cv', 'سيرة ذاتية وخطاب', 'عربي وإنجليزي', 'أنت خبير توظيف. اكتب بأسلوب مهني مختصر.', ta('t', 'بياناتك: الاسم، الخبرات، الدراسة، المهارات') + inp('j', 'الوظيفة المستهدفة'), () => `اكتب سيرة ذاتية احترافية وخطاب تقديم للوظيفة "${val('j')}" بالعربية ثم بالإنجليزية بناءً على:\n${val('t')}`),
-  aiTool('mail', 'رسائل وإيميلات', 'اعتذار، شكوى، رد', 'أنت كاتب رسائل محترف. ' + AR, ta('t', 'اشرح الموقف باختصار') + `<label for="m">النبرة</label><select id="m"><option>رسمية</option><option>ودّية</option><option>حازمة</option><option>معتذرة</option></select>`, () => `اكتب رسالة بنبرة ${val('m')} حسب الموقف التالي:\n${val('t')}`),
-  aiTool('soc', 'محتوى سوشيال', 'بوستات وهاشتاجات', 'أنت مسوّق محتوى. اكتب بلهجة مصرية بسيطة وجذابة.', inp('b', 'نشاطك (مثال: محل حلويات)') + ta('t', 'عن إيه البوست؟ (عرض، منتج جديد...)'), () => `اكتب 3 بوستات مختلفة مع هاشتاجات لنشاط "${val('b')}" عن: ${val('t')}`),
-  { id: 'loan', title: 'حاسبة القسط', desc: 'قسط شهري لأي قرض', view: () => inp('p', 'مبلغ القرض') + inp('r', 'الفائدة السنوية %') + inp('n', 'المدة بالشهور') + `<button class="btn" id="go">احسب</button><div id="out"></div>`, bind() { $('#go').onclick = () => { const P = num('p'), r = num('r') / 1200, n = num('n'); if (!P || !n) return; const m = r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; $('#out').innerHTML = `<div class="res"><div class="big">${fmt(m)}</div>القسط الشهري<br>إجمالي السداد: ${fmt(m * n)}<br>إجمالي الفوائد: ${fmt(m * n - P)}</div>`; }; } },
-  { id: 'zakat', title: 'زكاة المال', desc: 'النصاب والمقدار', view: () => inp('g', 'سعر جرام الذهب عيار 24 اليوم') + inp('c', 'إجمالي مدخراتك التي مر عليها حول كامل') + `<button class="btn" id="go">احسب</button><div id="out"></div>`, bind() { $('#go').onclick = () => { const g = num('g'), c = num('c'); const nisab = g * 85; $('#out').innerHTML = `<div class="res">النصاب (85 جرام ذهب): ${fmt(nisab)}<br>` + (c >= nisab && g ? `<div class="big">${fmt(c * .025)}</div>الزكاة الواجبة (2.5%)` : 'لم تبلغ النصاب، فلا زكاة عليك.') + `</div>`; }; } },
-  { id: 'gpa', title: 'حاسبة النسبة', desc: 'المجموع والنسبة المئوية', view: () => inp('a', 'درجاتك (افصل بينها بمسافة)') + inp('b', 'الدرجة العظمى لكل مادة', '100') + `<button class="btn" id="go">احسب</button><div id="out"></div>`, bind() { $('#a').inputMode = 'text'; $('#go').onclick = () => { const xs = val('a').split(/[\s,،]+/).map(Number).filter(x => !isNaN(x) && x !== 0 || x === 0 && val('a')); const mx = num('b') || 100; if (!xs.length) return; const s = xs.reduce((p, c) => p + c, 0); $('#out').innerHTML = `<div class="res"><div class="big">${fmt(s / (xs.length * mx) * 100)}%</div>المجموع: ${fmt(s)} من ${fmt(xs.length * mx)}</div>`; }; } },
-  { id: 'pomo', title: 'بومودورو', desc: 'مؤقت مذاكرة 25/5', view: () => `<div class="timer" id="tm">25:00</div><div class="row"><button class="btn" id="st">ابدأ</button><button class="btn alt" id="br">استراحة 5</button></div>`, bind() { let t, left = 1500; const draw = () => $('#tm').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); const run = s => { clearInterval(t); left = s; draw(); t = setInterval(() => { left--; draw(); if (left <= 0) { clearInterval(t); navigator.vibrate?.(400); $('#tm').textContent = 'خلص الوقت'; } }, 1000); }; $('#st').onclick = () => run(1500); $('#br').onclick = () => run(300); window.stopTool = () => clearInterval(t); } },
-  { id: 'exp', title: 'متتبّع مصاريف', desc: 'محفوظ في جهازك + تحليل ذكي', ai: true, view: () => `<div class="row"><div>${inp('a', 'المبلغ')}</div><div><label for="k">البند</label><select id="k"><option>أكل</option><option>مواصلات</option><option>فواتير</option><option>ترفيه</option><option>أخرى</option></select></div></div><button class="btn" id="add">أضف</button><div id="out"></div><button class="btn alt" id="an">حلّل إنفاقي بالذكاء</button><div id="an-out"></div>`, bind() {
-    const draw = () => { const L = store.get('exp', []), by = {}; L.forEach(e => by[e.k] = (by[e.k] || 0) + e.a); const tot = L.reduce((s, e) => s + e.a, 0); $('#out').innerHTML = `<div class="res"><div class="big">${fmt(tot)}</div>إجمالي المصروف<ul>${Object.entries(by).map(([k, v]) => `<li>${k}: ${fmt(v)}</li>`).join('')}</ul></div>`; return by; };
-    draw(); $('#add').onclick = () => { const a = num('a'); if (!a) return; const L = store.get('exp', []); L.push({ a, k: val('k'), d: Date.now() }); store.set('exp', L); $('#a').value = ''; draw(); };
-    $('#an').onclick = async () => { const by = draw(); if (!Object.keys(by).length) return; $('#an-out').innerHTML = '<div class="res">بنفكّر...</div>'; const r = await ai('أنت مستشار مالي شخصي. ' + AR, 'هذه مصاريفي حسب البند: ' + JSON.stringify(by) + '. حلّلها واقترح 4 طرق عملية للتوفير.'); $('#an-out').innerHTML = '<div class="res"></div>'; $('#an-out .res').textContent = r.err || r.text; }; } },
+  { id: 'sum', ai: 1, title: 'لخّص الدرس واعمل أسئلة حفظ', desc: 'الصق الدرس، وخد ملخص وأسئلة تحفظ بيها', view: () => ta('t', 'الصق الدرس هنا') + `<div class="row"><button class="btn" id="a">لخّص</button><button class="btn alt" id="b">حوّله لأسئلة حفظ</button></div><div id="out"></div>`, bind() {
+    const S = 'أنت مدرّس خصوصي. ' + AR;
+    $('#a').onclick = () => val('t') && run(S, 'لخّص النص التالي في نقاط مرتبة، ثم اذكر أهم 5 مصطلحات وتعريف كل واحد:\n' + val('t'), $('#out'));
+    $('#b').onclick = () => val('t') && makeCards(S, 'اصنع من 8 إلى 12 سؤال وجواب قصيرين ودقيقين من النص التالي:\n' + val('t'), $('#out')); } },
+  { id: 'fey', ai: 1, title: 'اشرح الدرس بكلامك', desc: 'اشرح اللي فهمته، ونقولك فين الغلط وإيه اللي ناقص', view: () => inp('c', 'اسم الدرس أو الموضوع') + ta('t', 'اشرحه بكلامك، كأنك بتشرحه لزميلك') + `<button class="btn" id="go">شوف فهمي صح ولا لأ</button><div id="out"></div>`, bind() {
+    $('#go').onclick = () => val('t') && run('أنت ممتحن صارم لكن عادل. ' + AR, `الموضوع: ${val('c')}\nشرح الطالب:\n${val('t')}\n\nقيّم الشرح: 1) ما هو صحيح 2) الأخطاء بالتصحيح 3) ما نقص ولازم يتذكره 4) درجة من 10 5) سؤال واحد صعب يختبر فهمه الحقيقي.`, $('#out')); } },
+  { id: 'quiz', ai: 1, title: 'اختبر نفسك', desc: 'أسئلة من مادتك، وبعدها تصحيح إجاباتك', view: () => ta('t', 'الصق المادة اللي عايز تتختبر فيها') + QSEL + `<button class="btn" id="go">ابدأ الاختبار</button><div id="out"></div><div id="ans" hidden>${ta('r', 'اكتب إجاباتك واحدة تحت التانية بنفس رقم السؤال')}<button class="btn" id="gr">صحّح إجاباتي</button><div id="out2"></div></div>`, bind() {
+    let Q = ''; const S = 'أنت ممتحن. ' + AR;
+    $('#go').onclick = async () => { if (!val('t')) return; Q = await run(S, `اكتب ${val('n')} أسئلة بمستوى ${val('lv')}، متنوعة (فهم، تطبيق، مقارنة)، مرقّمة وكلها مع بعض كأنها ورقة امتحان، من المادة التالية، بدون إجابات:\n` + val('t'), $('#out')); if (Q) $('#ans').hidden = false; };
+    $('#gr').onclick = () => run(S, `المادة:\n${val('t')}\n\nالأسئلة:\n${Q}\n\nإجابات الطالب:\n${val('r')}\n\nصحّح كل إجابة بالتفصيل، واكتب الإجابة النموذجية، ثم الدرجة النهائية وأهم ما يراجعه.`, $('#out2')); } },
+  { id: 'lang', ai: 1, title: 'تصحيح اللغات', desc: 'صحّح إجابات الامتحان والمقالات مع شرح سبب كل غلطة', view: () => `<label for="l">اللغة</label><select id="l">${LANGS}</select><label for="m">إيه نوع النص؟</label><select id="m"><option>إجابة امتحان</option><option>مقال أكاديمي</option><option>ترجمة نص دراسي</option></select>` + ta('t', 'اكتب النص هنا') + `<button class="btn" id="go">صحّح لي وعلّمني ليه</button><div id="out"></div>`, bind() {
+    $('#go').onclick = () => val('t') && run('أنت مدرّس لغات صارم، تشرح بالعربية، وتحافظ على معنى الطالب.', `اللغة: ${val('l')}. نوع النص: ${val('m')}.\nاكتب: 1) النص بعد التصحيح 2) كل خطأ في سطر بالشكل: الخطأ ← الصواب ← القاعدة باختصار 3) نسخة أرقى بأسلوب أكاديمي 4) أكثر نوع خطأ تكرر عند الطالب ونصيحة لتجنبه.\nالنص:\n${val('t')}`, $('#out')); } },
+  { id: 'voc', ai: 1, title: 'كلمات اللغات', desc: 'اكتب الكلمات الجديدة، وهنحوّلها لأسئلة فيها المعنى ومثال', view: () => `<label for="l">اللغة</label><select id="l">${LANGS}</select>` + ta('t', 'اكتب الكلمات، كلمة في كل سطر') + `<button class="btn" id="go">حوّلها لأسئلة</button><div id="out"></div>`, bind() {
+    $('#go').onclick = () => val('t') && makeCards('أنت مدرّس لغات.', `اللغة: ${val('l')}. لكل كلمة اصنع سؤال وجواب: q هي الكلمة، و a تحوي المعنى بالعربية ونوع الكلمة وجملة مثال بسيطة بنفس اللغة. الكلمات:\n${val('t')}`, $('#out')); } },
+  { id: 'rev', title: 'راجع اللي حفظته', desc: 'بنسألك كل سؤال في الوقت اللي قربت فيه تنساه', view: () => `<div id="rv"></div>`, bind() {
+    const IV = [0, 1, 3, 7, 16, 35];
+    const next = () => { const D = store.get('cards', []), q = D.filter(c => c.due <= Date.now()).sort((a, b) => a.due - b.due), el = $('#rv');
+      if (!D.length) { el.innerHTML = '<div class="res">لسه معندكش أسئلة. لخّص درس أو اكتب كلمات جديدة وهتظهر هنا.</div>'; return }
+      if (!q.length) { el.innerHTML = `<div class="res">خلصت مراجعة النهارده، برافو. عندك ${D.length} سؤال هيرجعولك في مواعيدهم.</div>`; return }
+      const c = q[0];
+      el.innerHTML = `<div class="res card"><b>${esc(c.q)}</b><div id="an" hidden>${esc(c.a)}</div></div><button class="btn" id="sh">شوف الإجابة</button><div class="row" id="b2" hidden><button class="btn alt" id="no">نسيت الإجابة</button><button class="btn" id="yes">كنت فاكرها</button></div><p class="mute">فاضل النهارده: ${q.length}</p>`;
+      $('#sh').onclick = () => { $('#an').hidden = false; $('#b2').hidden = false; $('#sh').hidden = true };
+      const mark = ok => { c.box = ok ? Math.min(c.box + 1, 5) : 0; c.due = ok ? Date.now() + IV[c.box] * 864e5 : Date.now() + 1; store.set('cards', D); stats(); next() };
+      $('#yes').onclick = () => mark(true); $('#no').onclick = () => mark(false); };
+    next(); } },
+  { id: 'plan', title: 'خطة المذاكرة', desc: 'ضيف امتحاناتك ونوزّع وقتك على المواد', view: () => inp('s', 'المادة') + inp('d', 'تاريخ الامتحان', '', 'date') + `<label for="df">صعوبتها بالنسبة لك</label><select id="df"><option value="1">سهلة</option><option value="2" selected>متوسطة</option><option value="3">صعبة</option></select>` + inp('h', 'بتذاكر كام ساعة في اليوم؟', '4', 'text', 'decimal') + `<button class="btn" id="add">ضيف المادة</button><div id="out"></div>`, bind() {
+    const draw = () => { const L = store.get('plan', []), H = num('h') || 4, now = Date.now();
+      const live = L.map(x => ({ ...x, days: Math.ceil((new Date(x.d) - now) / 864e5) })).filter(x => x.days >= 0);
+      const W = live.reduce((s, x) => s + x.df / Math.max(x.days, 1), 0);
+      $('#out').innerHTML = live.length ? live.sort((a, b) => a.days - b.days).map(x => `<div class="item"><div><b>${esc(x.s)}</b><br><span class="mute">باقي ${x.days} يوم</span></div><div><b>${fmt(H * (x.df / Math.max(x.days, 1)) / W)} ساعة في اليوم</b> <button data-id="${x.id}">حذف</button></div></div>`).join('') + '<p class="mute">كل ما الامتحان يقرّب أو المادة تكون أصعب، وقتها بيزيد تلقائيًا.</p>' : '';
+      document.querySelectorAll('.item button').forEach(b => b.onclick = () => { store.set('plan', store.get('plan', []).filter(x => String(x.id) !== b.dataset.id)); draw() }); };
+    $('#add').onclick = () => { if (!val('s') || !val('d')) return; const L = store.get('plan', []); L.push({ id: Date.now(), s: val('s'), d: val('d'), df: +val('df') }); store.set('plan', L); $('#s').value = ''; draw() };
+    $('#h').onchange = draw; draw(); } },
+  { id: 'pomo', title: 'مؤقت التركيز', desc: '25 دقيقة تركيز، ونسجّل وقت مذاكرتك', view: () => `<div class="timer" id="tm">25:00</div><div class="row"><button class="btn" id="s1">ابدأ 25 دقيقة تركيز</button><button class="btn alt" id="s2">استراحة 5 دقايق</button></div><div id="out"></div>`, bind() {
+    let t, left = 1500; const draw = () => $('#tm').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    const info = () => { const L = store.get('log', {}); let s = 0; for (let i = 0; i < 400; i++) { if (L[dayKey(Date.now() - i * 864e5)] > 0) s++; else if (i > 0) break }
+      const wk = Array.from({ length: 7 }, (_, i) => L[dayKey(Date.now() - i * 864e5)] || 0).reduce((a, b) => a + b, 0);
+      $('#out').innerHTML = `<div class="res">ذاكرت النهارده: ${fmt(L[dayKey()] || 0)} دقيقة<br>آخر 7 أيام: ${fmt(wk)} دقيقة<br>أيام ورا بعض ذاكرت فيها: ${fmt(s)}</div>`; stats(); };
+    const go = (sec, focus) => { clearInterval(t); left = sec; draw(); $('#tm').classList.add('run'); const end = Date.now() + sec * 1000; t = setInterval(() => { left = Math.max(0, Math.round((end - Date.now()) / 1000)); draw(); if (left <= 0) { clearInterval(t); navigator.vibrate?.(400); $('#tm').classList.remove('run'); $('#tm').textContent = 'خلص الوقت، أحسنت'; if (focus) { const L = store.get('log', {}); L[dayKey()] = (L[dayKey()] || 0) + 25; store.set('log', L); info() } } }, 1000) };
+    $('#s1').onclick = () => go(1500, true); $('#s2').onclick = () => go(300, false); window.stopTool = () => clearInterval(t); info(); } },
+  { id: 'fin', title: 'كام أجيب في امتحان آخر السنة؟', desc: 'اعرف الدرجة اللي محتاجها عشان توصل لهدفك', view: () => inp('a', 'درجاتك في أعمال السنة (كنسبة %)', '', 'text', 'decimal') + inp('w', 'وزن أعمال السنة من درجة المادة %', '40', 'text', 'decimal') + inp('g', 'النسبة اللي عايز توصلها %', '85', 'text', 'decimal') + `<button class="btn" id="go">احسب</button><div id="out"></div>`, bind() {
+    $('#go').onclick = () => { const a = num('a'), w = num('w'), g = num('g'); if (w >= 100 || w < 0) return; const need = (g - a * w / 100) / ((100 - w) / 100);
+      $('#out').innerHTML = `<div class="res"><div class="big">${fmt(need)}%</div>` + (need > 100 ? 'الهدف ده فوق المتاح حسابيًا. جرّب هدف أقل شوية.' : need <= 0 ? 'إنت وصلت هدفك فعلًا، حتى لو جبت صفر في امتحان آخر السنة.' : 'ده اللي محتاج تجيبه في امتحان آخر السنة.') + '</div>'; }; } },
+  { id: 'ask', ai: 1, desc: 'اسأل أي سؤال أو مسألة، وخد الحل خطوة بخطوة', view: () => ta('t', 'اكتب سؤالك أو المسألة') + `<label for="lv">اشرحلي بمستوى</label><select id="lv"><option>مبتدئ</option><option selected>متوسط</option><option>متقدم</option></select><button class="btn" id="go">اشرحلي خطوة بخطوة</button><div id="out"></div>`, bind() {
+    $('#go').onclick = () => val('t') && run('أنت مدرّس خصوصي صبور. ' + AR, `مستوى الطالب: ${val('lv')}.\nاشرح أو حل بالتفصيل خطوة بخطوة مع مثال واحد، وانتهِ بنصيحة لتثبيت الفكرة:\n${val('t')}`, $('#out')); } },
+  { id: 'card', desc: 'اكتب سؤال وإجابته بنفسك، وهيدخل في المراجعة', view: () => inp('cq', 'السؤال') + ta('ca', 'الإجابة') + `<button class="btn" id="add">ضيف السؤال</button><div id="out"></div>`, bind() {
+    $('#add').onclick = () => { if (!val('cq') || !val('ca')) return; const D = store.get('cards', []); D.push({ id: Math.random(), q: val('cq'), a: val('ca'), box: 0, due: 0 }); store.set('cards', D); $('#cq').value = $('#ca').value = ''; $('#out').innerHTML = `<div class="res">اتضاف. عندك دلوقتي ${fmt(D.length)} سؤال.</div>`; stats(); }; } },
+  { id: 'gpa', desc: 'اكتب مواد الترم وساعاتها، واحسب معدلك المرجّح', view: () => ta('t', 'كل مادة في سطر: الدرجة ثم الساعات (مثال: 3.7 3)') + `<button class="btn" id="go">احسب المعدل</button><div id="out"></div>`, bind() {
+    $('#go').onclick = () => { let p = 0, h = 0; toEn($('#t').value).replace(/٫/g, '.').split('\n').forEach(l => { const m = l.match(/\d+(\.\d+)?/g); if (m && m.length > 1) { p += +m[0] * +m[1]; h += +m[1] } });
+      $('#out').innerHTML = h ? `<div class="res"><div class="big">${(p / h).toLocaleString('ar-EG', { maximumFractionDigits: 2 })}</div>المعدل المرجّح على ${fmt(h)} ساعة</div>` : '<div class="res err">اكتب كل مادة في سطر: الدرجة ثم الساعات.</div>'; }; } },
 ];
+const QSEL = '<div class="row"><div><label for="n">عدد الأسئلة</label><select id="n"><option>5</option><option>10</option><option>15</option></select></div><div><label for="lv">المستوى</label><select id="lv"><option>سهل</option><option selected>متوسط</option><option>صعب</option></select></div></div>';
+const META = { sum: ['∑', 'SumDex', 'لخّص الدرس'], fey: ['◐', 'TeachDex', 'اشرح بكلامك'], quiz: ['✦', 'QuizDex', 'اختبر نفسك'], lang: ['A', 'LangDex', 'صحّح لغتك'], voc: ['◎', 'WordDex', 'كلماتك الجديدة'], ask: ['؟', 'AskDex', 'اسأل Dex'], rev: ['↻', 'RecallDex', 'راجع اللي حفظته'], card: ['+', 'CardDex', 'ضيف سؤالك'], plan: ['▤', 'PlanDex', 'خطة المذاكرة'], pomo: ['◷', 'FocusDex', 'مؤقت التركيز'], fin: ['%', 'GoalDex', 'كام أجيب في الفاينل؟'], gpa: ['★', 'GPADex', 'حاسبة المعدل'] };
+tools.forEach(t => { [t.ic, t.tag, t.title] = META[t.id] });
 
+let prevS = [0, 0, 0];
+function stats() {
+  const D = store.get('cards', []), v = [D.filter(c => c.due <= Date.now()).length, store.get('log', {})[dayKey()] || 0, D.length], L = ['سؤال محتاج مراجعة', 'دقيقة مذاكرة النهارده', 'سؤال محفوظ عندك'];
+  $('#st').innerHTML = v.map((x, i) => `<div><b>${fmt(prevS[i])}</b>${L[i]}</div>`).join('');
+  document.querySelectorAll('#st b').forEach((b, i) => { const a = prevS[i], z = v[i], t0 = performance.now(); const f = t => { const k = Math.min((t - t0) / 600, 1); b.textContent = fmt(Math.round(a + (z - a) * k)); if (k < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) });
+  prevS = v;
+}
+const card = (t, i) => `<button class="tool${t.ai ? ' ai' : ''}" data-id="${t.id}" style="--i:${i}"><i class="ic">${t.ic}</i><b>${t.title}</b><small class="tg">${t.tag}</small><span>${t.desc}</span></button>`;
 function home() {
-  $('#app').innerHTML = `<h2>بالذكاء الاصطناعي</h2><div class="grid">${tools.filter(t => t.ai).map(card).join('')}</div><h2>بدون ذكاء اصطناعي</h2><div class="grid">${tools.filter(t => !t.ai).map(card).join('')}</div>
-  <div class="key"><label for="uk">مفتاح OpenRouter الخاص بك (اختياري، يتحفظ في جهازك فقط). لو حطيته مفيش حد يومي.</label><input id="uk" type="password" dir="ltr" value="${store.get('userKey', '')}" placeholder="sk-or-..."></div>`;
+  stats();
+  $('#app').innerHTML = `<h2>أدوات الذكاء الاصطناعي (محتاجة إنترنت)</h2><div class="grid">${tools.filter(t => t.ai).map(card).join('')}</div><h2>أدوات بتشتغل من غير إنترنت</h2><div class="grid">${tools.filter(t => !t.ai).map(card).join('')}</div>
+  <div class="key"><label for="uk">لو الاستخدام المجاني خلص وعايز تكمّل، حط هنا مفتاحك الخاص من موقع Google AI Studio. بيتحفظ في جهازك بس.</label><input id="uk" type="password" dir="ltr" value="${esc(store.get('userKey', ''))}" placeholder="AIza..."></div>`;
   $('#uk').onchange = e => store.set('userKey', e.target.value.trim());
   document.querySelectorAll('.tool').forEach(b => b.onclick = () => open(b.dataset.id));
 }
-const card = t => `<button class="tool${t.ai ? ' ai' : ''}" data-id="${t.id}"><b>${t.title}</b><span>${t.desc}</span></button>`;
-function open(id) { const t = tools.find(x => x.id === id); $('#app').innerHTML = `<button class="back" id="bk">رجوع للأدوات</button><div class="panel"><h2 style="margin:0 0 4px;color:var(--ink);font-size:20px">${t.title}</h2>${t.view()}</div>`; $('#bk').onclick = () => { window.stopTool?.(); home(); }; t.bind(); }
+function open(id) { const t = tools.find(x => x.id === id); $('#app').innerHTML = `<button class="back" id="bk">رجوع</button><div class="panel"><h2 style="margin:0 0 4px;color:var(--ink);font-size:20px">${t.ic} ${t.title} <small class="tg">${t.tag}</small></h2>${t.view()}</div>`; $('#bk').onclick = () => { window.stopTool?.(); home() }; t.bind(); }
 home();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
