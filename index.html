@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أدواتي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10233B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F7;--card:#fff;--ink:#10233B;--mute:#5B6B7F;--acc:#0E7C86;--acc2:#3CC6B8;--line:#D5DEE8;--bad:#C8432B}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1624;--card:#12253A;--ink:#E8F0F8;--mute:#93A5BA;--acc:#3CC6B8;--acc2:#0E7C86;--line:#25405C}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--ink);color:#fff;padding:22px 18px 26px}
+header h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.5px}header p{margin:4px 0 0;color:#B8C7D8;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:16px}
+h2{font-size:15px;color:var(--mute);margin:22px 4px 8px;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:right;font:inherit;color:inherit;cursor:pointer;min-height:84px}
+.tool b{display:block;font-size:16px}.tool span{font-size:13px;color:var(--mute)}
+.tool.ai{border-inline-start:4px solid var(--acc2)}
+.tool:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.back{background:none;border:0;color:var(--acc);font:inherit;font-weight:500;padding:8px 0;cursor:pointer}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:140px;resize:vertical}
+.btn{margin-top:14px;background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;width:100%}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.res{margin-top:14px;padding:14px;border-radius:8px;background:var(--bg);white-space:pre-wrap;border:1px dashed var(--line)}
+.big{font-size:34px;font-weight:800;color:var(--acc)}
+.err{color:var(--bad)}.row{display:flex;gap:8px}.row>*{flex:1}
+.key{margin-top:26px;font-size:13px;color:var(--mute)}
+.timer{font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><h1>أدواتي</h1><p>أدوات بالعربي للدراسة والشغل والفلوس. تشتغل أوفلاين وتتثبّت على موبايلك.</p></header>
+<main id="app"></main>
+<script>
+// ضع رابط الـ Worker بعد النشر
+const WORKER_URL = "https://tools-ai.YOUR-NAME.workers.dev";
+const MODEL = "meta-llama/llama-3.3-70b-instruct:free";
+const $ = (s, r = document) => r.querySelector(s);
+const num = id => parseFloat(($('#' + id).value || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) || 0;
+const fmt = n => n.toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+
+async function ai(system, prompt) {
+  const mine = store.get('userKey', '');
+  try {
+    let r;
+    if (mine) r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + mine, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: MODEL, max_tokens: 1200, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] }) });
+    else r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system, prompt }) });
+    const d = await r.json();
+    if (r.status === 429) return { err: d.error === 'user_limit' ? 'وصلت للحد اليومي المجاني. حط مفتاحك الخاص في أسفل الصفحة وكمّل بدون حد، أو جرّب بكرة.' : 'الحصة المشتركة خلصت حاليًا. جرّب بعد شوية أو حط مفتاحك الخاص في أسفل الصفحة.' };
+    if (!r.ok) return { err: 'حصل خطأ في الاتصال. جرّب تاني.' };
+    return { text: d.text ?? d.choices?.[0]?.message?.content ?? '' };
+  } catch { return { err: 'مفيش اتصال بالإنترنت. أدوات الحساب بتشتغل أوفلاين، لكن أدوات الذكاء محتاجة نت.' }; }
+}
+
+const aiTool = (id, title, desc, sys, fields, build) => ({ id, title, desc, ai: true, view: () => `${fields}<button class="btn" id="go">نفّذ</button><div id="out"></div>`, bind() {
+  $('#go').onclick = async () => { const o = $('#out'); o.innerHTML = '<div class="res">بنفكّر...</div>'; const r = await ai(sys, build()); o.innerHTML = r.err ? `<div class="res err">${r.err}</div>` : `<div class="res" id="txt"></div><button class="btn alt" id="cp">انسخ النتيجة</button>`; if (r.text) { $('#txt').textContent = r.text; $('#cp').onclick = () => { navigator.clipboard?.writeText(r.text); $('#cp').textContent = 'تم النسخ'; }; } }; } });
+
+const ta = (id, l, p = '') => `<label for="${id}">${l}</label><textarea id="${id}" placeholder="${p}"></textarea>`;
+const inp = (id, l, v = '') => `<label for="${id}">${l}</label><input id="${id}" inputmode="decimal" value="${v}">`;
+const val = id => $('#' + id).value.trim();
+const AR = 'أجب بالعربية الفصحى المبسّطة وبدون مقدمات.';
+
+const tools = [
+  aiTool('sum', 'ملخّص دروس', 'ملخص وأسئلة مراجعة', 'أنت مساعد دراسي. ' + AR, ta('t', 'الصق النص هنا'), () => 'لخّص النص التالي في نقاط واضحة، ثم اكتب 5 أسئلة مراجعة مع إجاباتها:\n' + val('t')),
+  aiTool('fix', 'مصحّح لغة', 'إملاء ونحو وصياغة', 'أنت مدقق لغوي عربي. ' + AR, ta('t', 'النص') + `<label for="m">النوع</label><select id="m"><option>تصحيح فقط</option><option>تصحيح وتحسين الصياغة</option></select>`, () => `${val('m')} للنص التالي، وأعد النص المصحح فقط ثم قائمة قصيرة بأهم التعديلات:\n${val('t')}`),
+  aiTool('cv', 'سيرة ذاتية وخطاب', 'عربي وإنجليزي', 'أنت خبير توظيف. اكتب بأسلوب مهني مختصر.', ta('t', 'بياناتك: الاسم، الخبرات، الدراسة، المهارات') + inp('j', 'الوظيفة المستهدفة'), () => `اكتب سيرة ذاتية احترافية وخطاب تقديم للوظيفة "${val('j')}" بالعربية ثم بالإنجليزية بناءً على:\n${val('t')}`),
+  aiTool('mail', 'رسائل وإيميلات', 'اعتذار، شكوى، رد', 'أنت كاتب رسائل محترف. ' + AR, ta('t', 'اشرح الموقف باختصار') + `<label for="m">النبرة</label><select id="m"><option>رسمية</option><option>ودّية</option><option>حازمة</option><option>معتذرة</option></select>`, () => `اكتب رسالة بنبرة ${val('m')} حسب الموقف التالي:\n${val('t')}`),
+  aiTool('soc', 'محتوى سوشيال', 'بوستات وهاشتاجات', 'أنت مسوّق محتوى. اكتب بلهجة مصرية بسيطة وجذابة.', inp('b', 'نشاطك (مثال: محل حلويات)') + ta('t', 'عن إيه البوست؟ (عرض، منتج جديد...)'), () => `اكتب 3 بوستات مختلفة مع هاشتاجات لنشاط "${val('b')}" عن: ${val('t')}`),
+  { id: 'loan', title: 'حاسبة القسط', desc: 'قسط شهري لأي قرض', view: () => inp('p', 'مبلغ القرض') + inp('r', 'الفائدة السنوية %') + inp('n', 'المدة بالشهور') + `<button class="btn" id="go">احسب</button><div id="out"></div>`, bind() { $('#go').onclick = () => { const P = num('p'), r = num('r') / 1200, n = num('n'); if (!P || !n) return; const m = r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; $('#out').innerHTML = `<div class="res"><div class="big">${fmt(m)}</div>القسط الشهري<br>إجمالي السداد: ${fmt(m * n)}<br>إجمالي الفوائد: ${fmt(m * n - P)}</div>`; }; } },
+  { id: 'zakat', title: 'زكاة المال', desc: 'النصاب والمقدار', view: () => inp('g', 'سعر جرام الذهب عيار 24 اليوم') + inp('c', 'إجمالي مدخراتك التي مر عليها حول كامل') + `<button class="btn" id="go">احسب</button><div id="out"></div>`, bind() { $('#go').onclick = () => { const g = num('g'), c = num('c'); const nisab = g * 85; $('#out').innerHTML = `<div class="res">النصاب (85 جرام ذهب): ${fmt(nisab)}<br>` + (c >= nisab && g ? `<div class="big">${fmt(c * .025)}</div>الزكاة الواجبة (2.5%)` : 'لم تبلغ النصاب، فلا زكاة عليك.') + `</div>`; }; } },
+  { id: 'gpa', title: 'حاسبة النسبة', desc: 'المجموع والنسبة المئوية', view: () => inp('a', 'درجاتك (افصل بينها بمسافة)') + inp('b', 'الدرجة العظمى لكل مادة', '100') + `<button class="btn" id="go">احسب</button><div id="out"></div>`, bind() { $('#a').inputMode = 'text'; $('#go').onclick = () => { const xs = val('a').split(/[\s,،]+/).map(Number).filter(x => !isNaN(x) && x !== 0 || x === 0 && val('a')); const mx = num('b') || 100; if (!xs.length) return; const s = xs.reduce((p, c) => p + c, 0); $('#out').innerHTML = `<div class="res"><div class="big">${fmt(s / (xs.length * mx) * 100)}%</div>المجموع: ${fmt(s)} من ${fmt(xs.length * mx)}</div>`; }; } },
+  { id: 'pomo', title: 'بومودورو', desc: 'مؤقت مذاكرة 25/5', view: () => `<div class="timer" id="tm">25:00</div><div class="row"><button class="btn" id="st">ابدأ</button><button class="btn alt" id="br">استراحة 5</button></div>`, bind() { let t, left = 1500; const draw = () => $('#tm').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); const run = s => { clearInterval(t); left = s; draw(); t = setInterval(() => { left--; draw(); if (left <= 0) { clearInterval(t); navigator.vibrate?.(400); $('#tm').textContent = 'خلص الوقت'; } }, 1000); }; $('#st').onclick = () => run(1500); $('#br').onclick = () => run(300); window.stopTool = () => clearInterval(t); } },
+  { id: 'exp', title: 'متتبّع مصاريف', desc: 'محفوظ في جهازك + تحليل ذكي', ai: true, view: () => `<div class="row"><div>${inp('a', 'المبلغ')}</div><div><label for="k">البند</label><select id="k"><option>أكل</option><option>مواصلات</option><option>فواتير</option><option>ترفيه</option><option>أخرى</option></select></div></div><button class="btn" id="add">أضف</button><div id="out"></div><button class="btn alt" id="an">حلّل إنفاقي بالذكاء</button><div id="an-out"></div>`, bind() {
+    const draw = () => { const L = store.get('exp', []), by = {}; L.forEach(e => by[e.k] = (by[e.k] || 0) + e.a); const tot = L.reduce((s, e) => s + e.a, 0); $('#out').innerHTML = `<div class="res"><div class="big">${fmt(tot)}</div>إجمالي المصروف<ul>${Object.entries(by).map(([k, v]) => `<li>${k}: ${fmt(v)}</li>`).join('')}</ul></div>`; return by; };
+    draw(); $('#add').onclick = () => { const a = num('a'); if (!a) return; const L = store.get('exp', []); L.push({ a, k: val('k'), d: Date.now() }); store.set('exp', L); $('#a').value = ''; draw(); };
+    $('#an').onclick = async () => { const by = draw(); if (!Object.keys(by).length) return; $('#an-out').innerHTML = '<div class="res">بنفكّر...</div>'; const r = await ai('أنت مستشار مالي شخصي. ' + AR, 'هذه مصاريفي حسب البند: ' + JSON.stringify(by) + '. حلّلها واقترح 4 طرق عملية للتوفير.'); $('#an-out').innerHTML = '<div class="res"></div>'; $('#an-out .res').textContent = r.err || r.text; }; } },
+];
+
+function home() {
+  $('#app').innerHTML = `<h2>بالذكاء الاصطناعي</h2><div class="grid">${tools.filter(t => t.ai).map(card).join('')}</div><h2>بدون ذكاء اصطناعي</h2><div class="grid">${tools.filter(t => !t.ai).map(card).join('')}</div>
+  <div class="key"><label for="uk">مفتاح OpenRouter الخاص بك (اختياري، يتحفظ في جهازك فقط). لو حطيته مفيش حد يومي.</label><input id="uk" type="password" dir="ltr" value="${store.get('userKey', '')}" placeholder="sk-or-..."></div>`;
+  $('#uk').onchange = e => store.set('userKey', e.target.value.trim());
+  document.querySelectorAll('.tool').forEach(b => b.onclick = () => open(b.dataset.id));
+}
+const card = t => `<button class="tool${t.ai ? ' ai' : ''}" data-id="${t.id}"><b>${t.title}</b><span>${t.desc}</span></button>`;
+function open(id) { const t = tools.find(x => x.id === id); $('#app').innerHTML = `<button class="back" id="bk">رجوع للأدوات</button><div class="panel"><h2 style="margin:0 0 4px;color:var(--ink);font-size:20px">${t.title}</h2>${t.view()}</div>`; $('#bk').onclick = () => { window.stopTool?.(); home(); }; t.bind(); }
+home();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
